@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengumuman Kelulusan Pengurus HIMA Hukum 2025/2026</title>
+    <style>
+        /* CSS untuk Tampilan */
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f8f8f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            width: 100%;
+            max-width: 600px;
+        }
+
+        /* Tampilan Merah Menarik */
+        .header {
+            background-color: #c0392b; /* Merah Menyala */
+            color: white;
+            padding: 20px;
+            border-radius: 8px 8px 0 0;
+            margin: -30px -30px 20px -30px;
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+
+        input[type="text"] {
+            width: 80%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 2px solid #ccc;
+            border-radius: 6px;
+            font-size: 1em;
+            text-align: center;
+            text-transform: uppercase; /* Agar konsisten saat input */
+        }
+
+        button {
+            background-color: #e74c3c; /* Merah Tombol */
+            color: white;
+            padding: 10px 25px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1.1em;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #c0392b; /* Merah Lebih Gelap saat hover */
+        }
+
+        /* Area Hasil */
+        #result-area {
+            margin-top: 30px;
+            padding: 20px;
+            border-radius: 8px;
+            min-height: 100px; /* Jaga tinggi agar tidak berantakan */
+            font-size: 1.1em;
+            border: 1px solid #eee;
+        }
+
+        .passed {
+            background-color: #e6f7e9; /* Hijau muda untuk lolos */
+            border: 3px solid #27ae60; /* Border hijau */
+            color: #27ae60;
+        }
+
+        .not-passed {
+            background-color: #f7e6e6; /* Merah muda untuk tidak lolos */
+            border: 3px solid #e74c3c; /* Border merah */
+            color: #e74c3c;
+        }
+
+        .result-nim {
+            display: block;
+            font-size: 0.9em;
+            color: #7f8c8d;
+            margin-top: 5px;
+        }
+        
+        .result-divisi {
+            display: block;
+            font-size: 1.0em;
+            font-weight: bold;
+            color: #27ae60; /* Warna hijau untuk divisi */
+            margin-top: 10px;
+        }
+
+        .highlight {
+            font-weight: bold;
+            color: #c0392b; /* Merah penekanan */
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            PENGUMUMAN SELEKSI PENGURUS HIMA HUKUM 2025/2026
+        </div>
+        
+        <p>Masukkan *Nama Lengkap* Anda untuk melihat hasil:</p>
+        
+        <input type="text" id="fullNameInput" placeholder="Contoh: RESA MAULANA" onkeydown="if(event.key === 'Enter') checkResult()">
+        
+        <button onclick="checkResult()">Cek Kelulusan</button>
+
+        <div id="result-area">
+            Silakan masukkan nama lengkap Anda.
+        </div>
+    </div>
+
+    <script>
+        // --- DATA KELULUSAN DARI SCREENSHOT (HARAP DISESUAIKAN JIKA ADA PERUBAHAN) ---
+        // Kunci (Key) adalah NAMA LENGKAP (harus UPPERCASE agar pencarian sensitif terhadap nama)
+        // Nilai (Value) adalah objek: { nim: "NIM", ket: "Lolos/Tidak Lolos", divisi: "Nama Divisi" }
+        const SELECTION_DATA = {
+            "RESA MAULANA": { nim: "D012574201028", ket: "Lolos", divisi: "Humas & Media" },
+            "AKHMAD ZULFAN MAULID": { nim: "D012574201060", ket: "Lolos", divisi: "Humas & Media" },
+            "RIZKY RIANSYAH": { nim: "D012574201020", ket: "Lolos", divisi: "Olahraga" },
+            "SALSABILA PARDIAH SOPIAH": { nim: "D012574201023", ket: "Lolos", divisi: "Kaderisasi" },
+            "IRA HERLIANA": { nim: "D012574201058", ket: "Lolos", divisi: "Kaderisasi" },
+            "TENAKO HILAPOK": { nim: "D012574201013", ket: "Lolos", divisi: "Olahraga" },
+            "NISSA NURIYATUSSAHIDAH": { nim: "D012574201003", ket: "Lolos", divisi: "Kewirausahaan" },
+            "NUR AFINA": { nim: "D012574201027", ket: "Lolos", divisi: "Kaderisasi" },
+            "WIDI LUSIANAWAITI": { nim: "D012574201035", ket: "Lolos", divisi: "Kewirausahaan" },
+            "RASHANTY BUDIANI": { nim: "D012574201021", ket: "Lolos", divisi: "Kaderisasi" },
+            "MOCHAMMAD GANIRAHMAN": { nim: "D012574201002", ket: "Tidak Lolos", divisi: "-" },
+            "AHMAD YANI": { nim: "D012574201022", ket: "Lolos", divisi: "Olahraga" },
+            "ALESYA AMANDANUR": { nim: "D012574201031", ket: "Lolos", divisi: "Humas & Media" },
+            "TRIVANI FAUZAN": { nim: "D012574201014", ket: "Lolos", divisi: "Kerohanian" },
+            "RESA NANDA SARI": { nim: "D012574201056", ket: "Lolos", divisi: "Kewirausahaan" },
+            "ELSA AULYA RAMADHANI": { nim: "D012574201051", ket: "Lolos", divisi: "Kewirausahaan" },
+            "CINDIA RAHAYU": { nim: "D012574201026", ket: "Lolos", divisi: "Kaderisasi" },
+            "VANIA FASHA AZZAHRA PUTRI IVANKA": { nim: "D012574201004", ket: "Lolos", divisi: "Humas & Media" },
+            "RIANE PRASTIKA SARI EFENDI": { nim: "D012574201005", ket: "Lolos", divisi: "Kaderisasi" },
+            "MUHAMAD NIZAR RAMDANI": { nim: "D012574201040", ket: "Lolos", divisi: "Olahraga" },
+            "RENDI": { nim: "D012574201012", ket: "Lolos", divisi: "Kerohanian" },
+            "MUHAMAD ADNAN ZAELANI": { nim: "D012574201049", ket: "Lolos", divisi: "Kaderisasi" },
+            "HASNA ADZRA NABIHA": { nim: "D012574201033", ket: "Lolos", divisi: "Kewirausahaan" },
+            // TAMBAHKAN DATA TAMBAHAN DI SINI JIKA ADA
+        };
+        // --- AKHIR DATA KELULUSAN ---
+
+        function checkResult() {
+            const inputElement = document.getElementById('fullNameInput');
+            const resultArea = document.getElementById('result-area');
+            
+            // Mengambil input dan membersihkan serta mengubah ke huruf besar
+            const inputName = inputElement.value.trim().toUpperCase();
+
+            // Reset tampilan
+            resultArea.innerHTML = "Silakan masukkan nama lengkap Anda.";
+            resultArea.className = '';
+
+            if (inputName === "") {
+                resultArea.innerHTML = "Mohon masukkan *Nama Lengkap* Anda.";
+                resultArea.classList.add('not-passed');
+                return;
+            }
+
+            // Cek apakah nama ada di daftar
+            if (SELECTION_DATA.hasOwnProperty(inputName)) {
+                const data = SELECTION_DATA[inputName];
+                
+                if (data.ket === "Lolos") {
+                    // Tampilan untuk yang Lolos
+                    const successMessage = `
+                        <span class="highlight">${inputName}</span>
+                        <span class="result-nim">NIM: ${data.nim}</span>
+                        <br><br>
+                        *SELAMAT!* Kamu *Lolos* menjadi bagian dari
+                        <br>
+                        *Pengurus Himpunan Mahasiswa/i Hukum 2025/2026*
+                        <span class="result-divisi">Ditempatkan pada Divisi: ${data.divisi.toUpperCase()}</span>
+                    `;
+                    
+                    resultArea.innerHTML = successMessage;
+                    resultArea.classList.remove('not-passed');
+                    resultArea.classList.add('passed');
+
+                } else {
+                    // Tampilan untuk yang TIDAK Lolos (Nama ada di data, tapi keterangannya 'Tidak Lolos')
+                    const failureMessage = `
+                        <span class="highlight">${inputName}</span>
+                        <span class="result-nim">NIM: ${data.nim}</span>
+                        <br><br>
+                        Mohon maaf, Anda *Belum Lolos* seleksi Pengurus HIMA Hukum 2025/2026.
+                        <br>
+                        Terima kasih atas partisipasinya.
+                    `;
+                    
+                    resultArea.innerHTML = failureMessage;
+                    resultArea.classList.remove('passed');
+                    resultArea.classList.add('not-passed');
+                }
+                
+            } else {
+                // Tampilan jika Nama Tidak Ditemukan sama sekali
+                const notFoundMessage = `
+                    Nama *${inputName}* tidak ditemukan dalam daftar seleksi.
+                    <br><br>
+                    Pastikan penulisan nama sudah benar sesuai data yang terdaftar.
+                `;
+                resultArea.innerHTML = notFoundMessage;
+                resultArea.classList.remove('passed');
+                resultArea.classList.add('not-passed');
+            }
+        }
+    </script>
+
+</body>
+</html>
